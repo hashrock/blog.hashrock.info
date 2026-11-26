@@ -41,6 +41,40 @@
         "Meiryo", sans-serif;
 }*/
 
+/* 日本語組版（参考: https://qiita.com/tofu_frontend/items/6a1bb7d80a58736eef0e ） */
+:where(:root) {
+    text-autospace: normal;
+    text-spacing-trim: trim-start;
+    line-break: strict;
+    overflow-wrap: anywhere;
+}
+
+:where(pre) {
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+}
+
+:where(time) {
+    text-autospace: no-autospace;
+}
+
+:where(
+        input:not([type="button" i], [type="submit" i], [type="reset" i]),
+        textarea,
+        [contenteditable]
+    ) {
+    text-autospace: no-autospace;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+}
+
+/* 記事タイトルは文節で改行 */
+:where(.post .title h1) {
+    word-break: auto-phrase;
+}
+
 /* Base */
 html {
     font-family: var(--font);
@@ -172,8 +206,6 @@ pre code {
 a {
     color: #1559bd;
     text-decoration: none;
-    overflow-wrap: break-word;
-    word-break: break-word;
 }
 
 a:hover {
